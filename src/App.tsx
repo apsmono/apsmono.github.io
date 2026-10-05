@@ -1,5 +1,6 @@
 import { MotionConfig } from 'motion/react'
 import { ThemeProvider } from '@/components/layout/ThemeProvider'
+import { ToastProvider } from '@/components/ui/Toast'
 import { PortfolioPage } from '@/components/portfolio/PortfolioPage'
 
 export default function App() {
@@ -8,7 +9,9 @@ export default function App() {
     // prefers-reduced-motion while keeping opacity fades.
     <MotionConfig reducedMotion="user">
       <ThemeProvider>
-        <PortfolioPage />
+        <ToastProvider>
+          <PortfolioPage />
+        </ToastProvider>
       </ThemeProvider>
     </MotionConfig>
   )

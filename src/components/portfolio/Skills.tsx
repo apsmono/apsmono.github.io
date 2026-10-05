@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { Card } from "@/components/ui/Card";
-import * as LucideIcons from "lucide-react";
+import { getIcon } from "@/lib/icons";
 import type { Skill } from "@/types";
 import { SectionHeader } from "./SectionHeader";
 import { stagger, fadeUp, VIEWPORT } from "@/lib/motion";
@@ -28,7 +28,7 @@ export function Skills({ skills }: SkillsProps) {
           className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4"
         >
           {skills.map((skill) => {
-            const Icon = ((LucideIcons as unknown) as Record<string, React.ComponentType<{ size?: number; className?: string }>>)[skill.icon] || LucideIcons.Circle;
+            const Icon = getIcon(skill.icon);
             return (
               <motion.div key={skill.name} variants={fadeUp}>
                 <Card className="group flex h-full flex-col items-center justify-center gap-2 py-5 text-center transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-lift">

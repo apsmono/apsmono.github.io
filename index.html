@@ -5,22 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arif Eko Pramono — Product Engineer (React · Firebase · AI agents)</title>
   <meta name="description" content="Product Engineer — React · React Native · Firebase · AI agents. Reliability-minded, growing into AI & agent engineering. Based in Blitar, Indonesia.">
+  <link rel="canonical" href="https://apsmono.com">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://apsmono.com">
+  <meta property="og:site_name" content="Arif Eko Pramono">
+  <meta property="og:title" content="Arif Eko Pramono — Product Engineer (React · Firebase · AI agents)">
+  <meta property="og:description" content="Product Engineer — React · React Native · Firebase · AI agents. Reliability-minded, building production-critical systems and autonomous workflows.">
+  <meta property="og:image" content="https://apsmono.com/photos/hero.jpg">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://apsmono.com">
+  <meta name="twitter:title" content="Arif Eko Pramono — Product Engineer">
+  <meta name="twitter:description" content="Product Engineer — React · React Native · Firebase · AI agents. Reliability-minded, building production-critical systems and autonomous workflows.">
+  <meta name="twitter:image" content="https://apsmono.com/photos/hero.jpg">
+
   <!-- aps brand favicons -->
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#16150F">
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://apsmono.com/#person",
+        "name": "Arif Eko Pramono",
+        "jobTitle": "Product Engineer",
+        "description": "Product Engineer specializing in React, React Native, Firebase, Node.js, and AI agent engineering.",
+        "url": "https://apsmono.com",
+        "image": "https://apsmono.com/photos/hero.jpg",
+        "sameAs": [
+          "https://github.com/apsmono",
+          "https://instagram.com/apsmono",
+          "https://threads.net/@apsmono",
+          "https://facebook.com/apsmono"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Blitar",
+          "addressCountry": "ID"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://apsmono.com/#website",
+        "url": "https://apsmono.com",
+        "name": "Arif Eko Pramono — Portfolio",
+        "publisher": { "@id": "https://apsmono.com/#person" }
+      }
+    ]
+  }
+  </script>
+
   <script>
     // Apply saved palette + theme before paint to avoid a flash.
     (function () {
       try {
-        var p = localStorage.getItem("aps-palette");
-        var valid = ["current", "mono", "image", "dev"];
-        document.documentElement.setAttribute("data-palette", valid.indexOf(p) > -1 ? p : "current");
+        document.documentElement.setAttribute("data-palette", "current");
         var t = localStorage.getItem("dash-theme");
         if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
       } catch (e) {

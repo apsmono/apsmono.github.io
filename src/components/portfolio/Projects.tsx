@@ -3,9 +3,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { CardTitle } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { ArrowUpRight, X } from "lucide-react";
-import * as LucideIcons from "lucide-react";
 import type { Project } from "@/types";
 import { cn } from "@/lib/utils";
+import { getIcon } from "@/lib/icons";
 import { SectionHeader } from "./SectionHeader";
 import { stagger, fadeUp, VIEWPORT, EASE } from "@/lib/motion";
 
@@ -13,9 +13,7 @@ interface ProjectsProps {
   projects: Project[];
 }
 
-type IconComp = React.ComponentType<{ size?: number; className?: string }>;
-const iconFor = (name: string): IconComp =>
-  ((LucideIcons as unknown) as Record<string, IconComp>)[name] || LucideIcons.Circle;
+const iconFor = getIcon;
 
 /** Shared-element id: featured card ↔ grid card ↔ detail modal. */
 const layoutIdFor = (project: Project) => `project-${project.name}`;

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
-import { Sun, Moon, Monitor, Palette as PaletteIcon, Check, ChevronDown } from "lucide-react";
+import { Sun, Moon, Monitor, ChevronDown } from "lucide-react";
 import { useThemeContext } from "./ThemeProvider";
-import type { Theme, Palette } from "@/hooks/useTheme";
+import type { Theme } from "@/hooks/useTheme";
 import { cn } from "@/lib/utils";
 
 const modes: { value: Theme; label: string; Icon: typeof Sun }[] = [
@@ -10,19 +10,12 @@ const modes: { value: Theme; label: string; Icon: typeof Sun }[] = [
   { value: "system", label: "System", Icon: Monitor },
 ];
 
-const palettes: { value: Palette; label: string; dots: [string, string, string] }[] = [
-  { value: "current", label: "aps · Paper & ink", dots: ["#16150f", "#2f6bff", "#f5f4ef"] },
-  { value: "mono", label: "Monochrome", dots: ["#18181b", "#a1a1aa", "#fafafa"] },
-  { value: "image", label: "Coral & teal", dots: ["#4f9aa1", "#c97b6b", "#f3f6f7"] },
-  { value: "dev", label: "Indigo & slate", dots: ["#4f46e5", "#6366f1", "#f8fafc"] },
-];
-
 /** Pointer position for the theme wipe; keyboard activation (detail 0) → none. */
 const wipeOrigin = (e: ReactMouseEvent) =>
   e.detail === 0 ? undefined : { x: e.clientX, y: e.clientY };
 
 export function AppearanceMenu() {
-  const { theme, setTheme, palette, setPalette } = useThemeContext();
+  const { theme, setTheme } = useThemeContext();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -40,7 +33,8 @@ export function AppearanceMenu() {
     };
   }, [open]);
 
-  const activePalette = palettes.find((p) => p.value === palette) ?? palettes[0];
+  const activeMode = modes.find((m) => m.value === theme) ?? modes[2];
+  const ActiveIcon = activeMode.Icon;
 
   return (
     <div ref={ref} className="relative">
@@ -48,19 +42,19 @@ export function AppearanceMenu() {
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label="Appearance settings"
+        aria-label="Theme settings"
         className="group springy inline-flex items-center rounded-full border border-border bg-card/70 px-2.5 py-1.5 text-sm text-muted shadow-sm backdrop-blur-sm hover:text-text"
       >
-        <PaletteIcon size={15} className="shrink-0" />
+        <ActiveIcon size={15} className="shrink-0 text-accent" />
         <span
           className={cn(
             "overflow-hidden whitespace-nowrap transition-all duration-300",
             open
-              ? "ml-1.5 max-w-[10rem] opacity-100"
-              : "max-w-0 opacity-0 group-hover:ml-1.5 group-hover:max-w-[10rem] group-hover:opacity-100"
+              ? "ml-1.5 max-w-[6rem] opacity-100"
+              : "max-w-0 opacity-0 group-hover:ml-1.5 group-hover:max-w-[6rem] group-hover:opacity-100"
           )}
         >
-          {activePalette.label}
+          {activeMode.label}
         </span>
         <ChevronDown
           size={14}
@@ -76,56 +70,31 @@ export function AppearanceMenu() {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 z-50 mt-2 w-60 rounded-2xl border border-border bg-card p-3 shadow-lift"
+          className="absolute right-0 z-50 mt-2 w-48 rounded-2xl border border-border bg-card p-2 shadow-lift"
         >
-          <div className="px-1 pb-1 text-xs font-semibold uppercase tracking-wider text-faint">
-            Mode
+          <div className="px-2 py-1 text-xs font-semibold uppercase tracking-wider text-faint">
+            Theme Mode
           </div>
-          <div className="mb-3 grid grid-cols-3 gap-1 rounded-xl border border-border bg-surface/60 p-1">
+          <div className="flex flex-col gap-1">
             {modes.map(({ value, label, Icon }) => (
               <button
                 key={value}
-                onClick={(e) => setTheme(value, wipeOrigin(e))}
-                aria-pressed={theme === value}
+                onClick={(e) => {
+                  setTheme(value, wipeOrigin(e));
+                  setOpen(false);
+                }}
+                role="menuitemradio"
+                aria-checked={theme === value}
                 className={cn(
-                  "flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition-colors",
+                  "flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs font-medium transition-colors",
                   theme === value
                     ? "bg-accent text-on-accent"
-                    : "text-muted hover:text-text"
+                    : "text-muted hover:bg-surface/80 hover:text-text"
                 )}
               >
                 <Icon size={14} />
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <div className="px-1 pb-1 text-xs font-semibold uppercase tracking-wider text-faint">
-            Palette
-          </div>
-          <div className="flex flex-col gap-0.5">
-            {palettes.map((p) => (
-              <button
-                key={p.value}
-                role="menuitemradio"
-                aria-checked={palette === p.value}
-                onClick={(e) => setPalette(p.value, wipeOrigin(e))}
-                className={cn(
-                  "flex items-center gap-3 rounded-lg px-2 py-2 text-left text-sm transition-colors",
-                  palette === p.value ? "bg-surface text-text" : "text-muted hover:bg-surface/60 hover:text-text"
-                )}
-              >
-                <span className="flex -space-x-1">
-                  {p.dots.map((c, i) => (
-                    <span
-                      key={i}
-                      className="h-4 w-4 rounded-full border border-border"
-                      style={{ backgroundColor: c }}
-                    />
-                  ))}
-                </span>
-                <span className="flex-1">{p.label}</span>
-                {palette === p.value && <Check size={15} className="text-accent" />}
+                <span className="flex-1">{label}</span>
+                {theme === value && <span className="h-1.5 w-1.5 rounded-full bg-on-accent" />}
               </button>
             ))}
           </div>

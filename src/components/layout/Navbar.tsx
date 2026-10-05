@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X, BookOpen, FileDown } from "lucide-react";
+import { Menu, X, BookOpen, FileDown, Command } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { AppearanceMenu } from "./AppearanceMenu";
@@ -16,13 +16,21 @@ interface NavbarProps {
   logoAccent: string;
   onEnterReader: () => void;
   onDownloadPdf: () => void;
+  onOpenCommand?: () => void;
 }
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 const externalProps = (href: string) =>
   isExternal(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
-export function Navbar({ items, logo, logoAccent, onEnterReader, onDownloadPdf }: NavbarProps) {
+export function Navbar({
+  items,
+  logo,
+  logoAccent,
+  onEnterReader,
+  onDownloadPdf,
+  onOpenCommand,
+}: NavbarProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -79,6 +87,19 @@ export function Navbar({ items, logo, logoAccent, onEnterReader, onDownloadPdf }
           </ul>
 
           <div className="flex items-center gap-2">
+            {onOpenCommand && (
+              <button
+                onClick={onOpenCommand}
+                aria-label="Open command palette (Cmd+K)"
+                title="Command palette (Cmd+K)"
+                className="group springy flex h-9 items-center rounded-full border border-border bg-card/70 px-2.5 text-muted shadow-sm hover:text-text"
+              >
+                <Command size={15} className="shrink-0" />
+                <span className="max-w-0 overflow-hidden whitespace-nowrap text-xs font-mono font-medium opacity-0 transition-all duration-300 group-hover:ml-1.5 group-hover:max-w-[4rem] group-hover:opacity-100">
+                  ⌘K
+                </span>
+              </button>
+            )}
             <button
               onClick={onEnterReader}
               aria-label="Reader view"
@@ -104,6 +125,15 @@ export function Navbar({ items, logo, logoAccent, onEnterReader, onDownloadPdf }
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
+          {onOpenCommand && (
+            <button
+              onClick={onOpenCommand}
+              aria-label="Open command palette"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card/70 text-muted"
+            >
+              <Command size={16} />
+            </button>
+          )}
           <AppearanceMenu />
           <button
             onClick={() => setOpen(!open)}
@@ -132,24 +162,24 @@ export function Navbar({ items, logo, logoAccent, onEnterReader, onDownloadPdf }
             {item.label}
           </a>
         ))}
-        <div className="mt-2 flex gap-2 border-t border-border pt-3">
+        <div className="mt-3 flex gap-2 border-t border-border pt-3">
           <button
             onClick={() => {
               setOpen(false);
               onEnterReader();
             }}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border py-2 text-sm font-medium text-muted hover:text-text"
+            className="flex items-center gap-1 text-sm text-muted hover:text-text"
           >
-            <BookOpen size={15} /> Reader
+            <BookOpen size={14} /> Reader View
           </button>
           <button
             onClick={() => {
               setOpen(false);
               onDownloadPdf();
             }}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border py-2 text-sm font-medium text-muted hover:text-text"
+            className="ml-auto flex items-center gap-1 text-sm text-muted hover:text-text"
           >
-            <FileDown size={15} /> PDF
+            <FileDown size={14} /> Download PDF
           </button>
         </div>
       </div>

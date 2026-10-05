@@ -1,7 +1,8 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { IntroSplash } from "@/components/layout/IntroSplash";
 import { Footer } from "@/components/layout/Footer";
+import { CommandPalette } from "@/components/layout/CommandPalette";
 import { Hero } from "./Hero";
 import { About } from "./About";
 import { Experience } from "./Experience";
@@ -13,11 +14,23 @@ import { siteConfig } from "@/config/site";
 
 export function PortfolioPage() {
   const [reader, setReader] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
 
   const downloadPdf = useCallback(() => {
     setReader(true);
     // Wait for the reader layout to mount, then open the print dialog.
     requestAnimationFrame(() => setTimeout(() => window.print(), 120));
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   if (reader) {
@@ -37,6 +50,13 @@ export function PortfolioPage() {
           { label: "Skills", href: "#skills" },
           { label: "Contact", href: "#contact" },
         ]}
+        onEnterReader={() => setReader(true)}
+        onDownloadPdf={downloadPdf}
+        onOpenCommand={() => setCommandOpen(true)}
+      />
+      <CommandPalette
+        open={commandOpen}
+        onClose={() => setCommandOpen(false)}
         onEnterReader={() => setReader(true)}
         onDownloadPdf={downloadPdf}
       />
