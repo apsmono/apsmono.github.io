@@ -3,15 +3,6 @@ export function Footer() {
     <footer className="border-t border-border py-8 text-center text-sm text-muted">
       <p>
         © {new Date().getFullYear()} Arif Eko Pramono. All rights reserved.
-        <span className="mx-2">·</span>
-        <a
-          href="https://dashboard.apsmono.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:text-accent transition-colors"
-        >
-          Dashboard
-        </a>
       </p>
     </footer>
   );

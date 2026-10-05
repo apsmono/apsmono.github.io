@@ -1,3 +1,5 @@
+import type { Project } from "@/types";
+
 export const siteConfig = {
   name: "Arif Eko Pramono",
   tagline: "Product Engineer — React · React Native · Firebase · AI agents. Reliability-minded, growing into AI & agent engineering.",
@@ -45,7 +47,7 @@ export const siteConfig = {
       location: "Remote",
       highlights: [
         "One of ~4 engineers on a lean product team — own features end to end across the traveler app, the guide app, the marketing site, and the internal Travel Manager dashboard, spanning iOS, Android, and web.",
-        "Substantial contributor (~155+ commits) to the GetGoing traveler app (React Native + Expo + TypeScript, 4.8★ on Google Play) — trip planner, local-guide and package booking, in-app chat, maps, Xendit payments, and a camera scan-itinerary flow.",
+        "Core feature contributor to the GetGoing traveler app (React Native + Expo + TypeScript, 4.8★ on Google Play) — trip planner, local-guide and package booking, in-app chat, maps, Xendit payments, and a camera scan-itinerary flow.",
         "Hardened the dashboard's most fragile flows: built a pre-publish validator and error modal, migrated live itinerary data shapes (array→object) with server-side backfill, and recovered lost data via lazy migrations — eliminating silent data loss in the publish pipeline.",
         "Contributed to the Firebase Cloud Functions v2 backend (Node 22): wrote production functions for trip-planner feedback, Xendit payments, and AI generation (Gemini / Imagen / Vertex AI), and helped split a Next.js monorepo into a deploy-isolated functions repo across 10 domain codebases.",
         "Fixed transactional integrity bugs in the user wallet (runTransaction race/safety bugs affecting real balances) and built firebase-admin tooling for surgical recovery of corrupted, deeply-nested Firestore records.",
@@ -60,6 +62,7 @@ export const siteConfig = {
       tags: ["React", "TypeScript", "Tailwind CSS", "Vite", "Algorithms"],
       sourceUrl: "https://github.com/apsmono/sort-visualizer",
       icon: "BarChart3",
+      status: "shipped",
     },
     {
       name: "Intel Digest",
@@ -68,6 +71,7 @@ export const siteConfig = {
       tags: ["Python", "CrewAI", "Firestore", "Cloud Run", "pytest"],
       sourceUrl: "https://github.com/apsmono/mas-agentic",
       icon: "Bot",
+      status: "active",
     },
     {
       name: "Interactive Course Platform",
@@ -76,6 +80,7 @@ export const siteConfig = {
       tags: ["Next.js", "TypeScript", "Tailwind CSS", "MDX"],
       sourceUrl: "https://github.com/apsmono/online-course",
       icon: "GraduationCap",
+      status: "active",
     },
     {
       name: "Solo Leveling",
@@ -84,6 +89,7 @@ export const siteConfig = {
       tags: ["Python", "FastAPI", "Docker"],
       sourceUrl: "https://github.com/apsmono/solo-leveling",
       icon: "Brain",
+      status: "active",
     },
     {
       name: "Tower Planner",
@@ -92,6 +98,7 @@ export const siteConfig = {
       tags: ["React", "TypeScript", "PostgreSQL", "Supabase", "Zustand", "Vitest"],
       sourceUrl: "https://github.com/apsmono/tower-planner",
       icon: "Layers",
+      status: "active",
     },
     {
       name: "Wedding Invitation",
@@ -101,6 +108,7 @@ export const siteConfig = {
       liveUrl: "https://apsmono.github.io/wedding-invitation/",
       sourceUrl: "https://github.com/apsmono/wedding-invitation",
       icon: "Heart",
+      status: "shipped",
     },
     {
       name: "Command Center Dashboard",
@@ -109,6 +117,7 @@ export const siteConfig = {
       tags: ["React", "TypeScript", "Tailwind CSS", "Firebase"],
       sourceUrl: "https://github.com/apsmono/dashboard",
       icon: "LayoutDashboard",
+      status: "active",
     },
     {
       name: "Koperasi KKS",
@@ -117,6 +126,7 @@ export const siteConfig = {
       tags: ["HTML5", "CSS3", "JavaScript"],
       sourceUrl: "https://github.com/apsmono/koperasi",
       icon: "Landmark",
+      status: "shipped",
     },
     {
       name: "makeICS",
@@ -125,6 +135,7 @@ export const siteConfig = {
       tags: ["Python", "Automation"],
       sourceUrl: "https://github.com/apsmono/makeICS",
       icon: "CalendarDays",
+      status: "shipped",
     },
     {
       name: "Scrapers",
@@ -133,8 +144,9 @@ export const siteConfig = {
       tags: ["Python", "Automation"],
       sourceUrl: "https://github.com/apsmono/scrapers",
       icon: "Bug",
+      status: "active",
     },
-  ],
+  ] satisfies Project[],
   skills: [
     { name: "React", icon: "Atom" },
     { name: "React Native", icon: "Smartphone" },
