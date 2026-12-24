@@ -1,93 +1,129 @@
-import { useEffect, useState } from "react";
-import type { RunStep } from "@/types";
+import { useEffect, useRef, useState } from "react";
+import type { LogLine } from "@/types";
 import { cn } from "@/lib/utils";
 
-const STEP_MS = 600;
+const LINE_MS = 700;
+
+type Attempt = "first" | "repeat";
+
+interface AgentRunProps {
+  /** Log of the week's first run. */
+  first: LogLine[];
+  /** Log of a second trigger in the same week, which the run lock stops. */
+  repeat: LogLine[];
+}
+
+const clock = () => new Date().toLocaleTimeString("en-GB");
 
 /**
- * Simulated Intel Digest run. Visitors can run the agent, then try to run it
- * again in the same week and see the run lock turn it away, as the real one
- * does. With reduced motion the run finishes at once.
+ * Simulated Intel Digest run, shown as a log that prints line by line. It
+ * starts by itself the first time it scrolls into view, so it reads as a
+ * system at work and not as a list to tick off. Visitors can then trigger it
+ * again and see the run lock stop it. With reduced motion, lines print at once.
  */
-export function AgentRun({ steps }: { steps: RunStep[] }) {
-  const [done, setDone] = useState(0);
-  const [running, setRunning] = useState(false);
-  const [blocked, setBlocked] = useState(false);
-  const finished = done === steps.length;
+export function AgentRun({ first, repeat }: AgentRunProps) {
+  const [attempt, setAttempt] = useState<Attempt | null>(null);
+  /** Print times of the visible lines; its length is the number shown. */
+  const [times, setTimes] = useState<string[]>([]);
+  // Only announce status after the visitor has used a button.
+  const [used, setUsed] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+
+  const script = attempt === "repeat" ? [...first, ...repeat] : first;
+  const running = attempt !== null && times.length < script.length;
 
   useEffect(() => {
     if (!running) return;
-    if (finished) {
-      setRunning(false);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTimes((shown) => [...shown, ...script.slice(shown.length).map(clock)]);
       return;
     }
-    const timer = window.setTimeout(() => setDone((n) => n + 1), STEP_MS);
+    const timer = window.setTimeout(() => setTimes((shown) => [...shown, clock()]), LINE_MS);
     return () => window.clearTimeout(timer);
-  }, [running, done, finished]);
+  }, [running, times.length, script]);
 
-  const run = () => {
+  useEffect(() => {
+    const el = panel.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setAttempt((current) => current ?? "first");
+        observer.disconnect();
+      },
+      { threshold: 0.4 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const triggerAgain = () => {
     if (running) return;
-    if (finished) setBlocked(true);
-    else if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setDone(steps.length);
-    else setRunning(true);
+    setUsed(true);
+    setTimes((shown) => shown.slice(0, first.length));
+    setAttempt("repeat");
   };
 
-  const nextWeek = () => {
-    setRunning(false);
-    setDone(0);
-    setBlocked(false);
+  const newWeek = () => {
+    setUsed(true);
+    setTimes([]);
+    setAttempt("first");
   };
 
-  const message = blocked
-    ? "Nothing sent. This week already has a run, so the lock turned the second one away."
-    : finished
-      ? "Digest sent. Now try to send it twice."
-      : running
-        ? "Running this week's digest."
-        : "Ready for this week. Run it, then try to make it send twice.";
+  const status = running
+    ? "Running"
+    : attempt === "repeat"
+      ? "Stopped, nothing sent"
+      : attempt === "first"
+        ? "Digest sent"
+        : "Waiting";
 
   return (
-    <div className="flex flex-col gap-5 rounded-md bg-tint p-[clamp(1.25rem,3vw,2.25rem)]">
-      <p className="text-[15px] text-muted">Simulated run</p>
-      <ol className="flex flex-col gap-2">
-        {steps.map((step, i) => {
-          const complete = i < done;
-          return (
-            <li
-              key={step.name}
-              className="flex items-center gap-3.5 rounded-md border border-border bg-card px-4 py-3"
-            >
-              <span
-                aria-hidden
-                className={cn(
-                  "h-3.5 w-3.5 shrink-0 border-2 border-accent transition-colors",
-                  complete && "bg-accent",
-                  blocked && step.name === "Run lock" && "ring-4 ring-accent/30"
-                )}
-              />
-              <span className="flex-1 whitespace-nowrap text-[17px] font-semibold">
-                {step.name}
-                {complete && <span className="sr-only"> (complete)</span>}
-              </span>
-              <span className="text-right text-[15px] leading-snug text-muted">{step.note}</span>
-            </li>
-          );
-        })}
+    <div ref={panel} className="overflow-hidden rounded-md bg-log text-log-text [&_:focus-visible]:outline-log-source">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-log-border px-5 py-3.5 text-[15px]">
+        <p className="font-semibold">
+          Run log <span className="font-normal text-log-muted">(simulated)</span>
+        </p>
+        <p aria-live={used ? "polite" : "off"} className="text-log-muted">
+          {status}
+        </p>
+      </div>
+
+      <ol
+        aria-label="Intel Digest run log"
+        className="flex min-h-[29rem] flex-col gap-3 px-5 py-5 font-mono text-sm leading-normal sm:min-h-[19rem]"
+      >
+        {script.slice(0, times.length).map((line, i) => (
+          <li
+            key={i}
+            className={cn(
+              "log-line grid grid-cols-[4.75rem_1fr] gap-x-3 sm:grid-cols-[4.75rem_5.75rem_1fr]",
+              i === first.length && "border-t border-dashed border-log-border pt-3"
+            )}
+          >
+            <span className="text-log-muted">{times[i]}</span>
+            <span className="text-log-source">{line.source}</span>
+            <span className={cn("col-span-2 sm:col-span-1", line.stop && "font-medium text-log-stop")}>
+              {line.message}
+            </span>
+          </li>
+        ))}
+        {running && (
+          <li aria-hidden className="log-cursor h-[1.1em] w-[0.6em] bg-log-text" />
+        )}
       </ol>
-      <p aria-live="polite" className="min-h-12 leading-normal">
-        {message}
-      </p>
-      <div className="flex flex-wrap gap-3">
+
+      <div className="flex flex-wrap gap-3 border-t border-log-border p-5">
         <button
           type="button"
-          onClick={run}
+          onClick={triggerAgain}
           aria-disabled={running}
-          className="btn bg-accent text-on-accent hover:opacity-90 aria-disabled:opacity-60"
+          className="btn bg-log-text text-log hover:opacity-90 aria-disabled:cursor-default aria-disabled:opacity-60"
         >
-          {finished ? "Run it again" : running ? "Running" : "Run the agent"}
+          Try to send it twice
         </button>
-        <button type="button" onClick={nextWeek} className="btn border border-text hover:bg-card">
-          Next week
+        <button type="button" onClick={newWeek} className="btn border border-log-muted hover:border-log-text">
+          Start a new week
         </button>
       </div>
     </div>

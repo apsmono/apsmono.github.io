@@ -1,4 +1,4 @@
-import type { FeaturedProject, RunStep } from "@/types";
+import type { FeaturedProject, LogLine } from "@/types";
 
 /**
  * Home page copy for the "Proof first" design: short, scannable versions of
@@ -39,13 +39,18 @@ export const showcase = {
     summary:
       "An autonomous research agent that emails a weekly competitor brief. Working build, not yet launched.",
     facts: ["Under $0.40 per digest in live runs", "Stops itself when it reaches its budget"],
-    steps: [
-      { name: "Scheduler", note: "Finds clients due today" },
-      { name: "Run lock", note: "One run per client per week" },
-      { name: "Budget", note: "Token and tool-call caps" },
-      { name: "Agent", note: "Search, fetch, synthesize" },
-      { name: "Email", note: "Done only after the send succeeds" },
-    ] satisfies RunStep[],
+    /** Simulated log. Keep it true to how the real agent works. */
+    firstRun: [
+      { source: "scheduler", message: "Client due today. Starting the weekly run." },
+      { source: "run lock", message: "No run yet this week. Lock created." },
+      { source: "budget", message: "Token and tool-call caps set." },
+      { source: "agent", message: "Searched, read sources and wrote the brief." },
+      { source: "email", message: "Digest sent. Run marked done." },
+    ] satisfies LogLine[],
+    repeatRun: [
+      { source: "scheduler", message: "Triggered again in the same week." },
+      { source: "run lock", message: "This week already has a run. Stopped, nothing sent.", stop: true },
+    ] satisfies LogLine[],
   },
 
   experience: {
