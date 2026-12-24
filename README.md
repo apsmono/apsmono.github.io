@@ -23,16 +23,18 @@ auth-gated and intentionally not cross-linked from public pages.
 
 ```
 src/
-  config/site.ts          # single source of truth: bio, projects, skills, contacts, links
+  config/site.ts          # facts: bio, experience, projects, skills, contacts, links
+  config/showcase.ts      # home page copy: headline, featured projects, short summaries
   components/
     layout/               # Navbar, Footer, ThemeProvider
-    portfolio/            # Hero, About, Projects, Skills, Contact, PortfolioPage
-    ui/                   # Card, Badge, Button
+    portfolio/            # Hero, Projects, AgentRun, Experience, About, Contact, ReaderView
+    ui/                   # Toast
 ```
 
-Content is data-driven — edit `src/config/site.ts` to change copy, projects, or links;
-components render from it. Navigation is in-page hash anchors (`#about`, `#projects`,
-`#skills`, `#contact`); external links (e.g. the dashboard) open in a new tab.
+Content is data-driven. `src/config/site.ts` holds the full facts, used by the reader view and
+PDF. `src/config/showcase.ts` holds the shorter home page copy, so update both when a fact
+changes. Featured screenshots live in `public/projects/` as `-640.webp` and `-1200.webp`.
+Navigation is in-page hash anchors (`#projects`, `#background`, `#about`, `#contact`); external links (e.g. the dashboard) open in a new tab.
 
 ## Run locally
 

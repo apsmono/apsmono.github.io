@@ -18,7 +18,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       role="radiogroup"
       aria-label="Color theme"
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-full border border-border bg-surface/70 p-0.5 backdrop-blur-sm",
+        "inline-flex items-center gap-0.5 rounded-full border border-border p-0.5",
         className
       )}
     >
@@ -33,7 +33,7 @@ export function ThemeToggle({ className }: { className?: string }) {
             title={label}
             onClick={() => setTheme(value)}
             className={cn(
-              "flex h-7 w-7 items-center justify-center rounded-full transition-colors",
+              "flex h-11 w-11 items-center justify-center rounded-full transition-colors",
               active
                 ? "bg-accent text-on-accent"
                 : "text-muted hover:text-text"

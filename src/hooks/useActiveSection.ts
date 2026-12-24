@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
  */
 export function useActiveSection(ids: string[]) {
   const [active, setActive] = useState<string | null>(null);
+  const [atEnd, setAtEnd] = useState<string | null>(null);
   const key = ids.join(",");
 
   useEffect(() => {
@@ -40,8 +41,20 @@ export function useActiveSection(ids: string[]) {
     );
 
     sections.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+
+    // A short last section can't reach the band above, so select it at the
+    // very bottom of the page.
+    const last = sections[sections.length - 1].id;
+    const onScroll = () => {
+      const { scrollHeight } = document.documentElement;
+      setAtEnd(window.innerHeight + window.scrollY >= scrollHeight - 2 ? last : null);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [key]);
 
-  return active;
+  return atEnd ?? active;
 }

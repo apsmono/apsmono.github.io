@@ -50,7 +50,7 @@ export function CommandPalette({
     onClose();
     const el = document.querySelector(hash);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+      el.scrollIntoView();
     }
   };
 
@@ -60,7 +60,7 @@ export function CommandPalette({
         id: "nav-about",
         category: "Navigation",
         label: "About Me",
-        description: "Background, stats, and biography",
+        description: "How I work and what I studied",
         icon: Sparkles,
         onSelect: () => navigateTo("#about"),
       },
@@ -68,7 +68,7 @@ export function CommandPalette({
         id: "nav-background",
         category: "Navigation",
         label: "Experience & Background",
-        description: "GetGoing work history and education",
+        description: "GetGoing work history",
         icon: Layers,
         onSelect: () => navigateTo("#background"),
       },
@@ -76,7 +76,7 @@ export function CommandPalette({
         id: "nav-projects",
         category: "Navigation",
         label: "Projects",
-        description: "Featured builds and source code",
+        description: "Screenshots, a live agent run, and source code",
         icon: Search,
         onSelect: () => navigateTo("#projects"),
       },
@@ -257,11 +257,13 @@ export function CommandPalette({
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
+                aria-label="Search commands"
                 placeholder="Type a command, project, or section..."
                 className="ml-3 flex-1 bg-transparent text-sm text-text placeholder-muted outline-none"
               />
               <button
                 onClick={onClose}
+                aria-label="Close"
                 className="rounded-lg p-1 text-muted hover:bg-surface hover:text-text"
               >
                 <X size={16} />

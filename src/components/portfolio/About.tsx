@@ -1,82 +1,35 @@
-import { motion } from "motion/react";
-import { Button } from "@/components/ui/Button";
-import { CountUp } from "@/components/ui/CountUp";
-import { SectionHeader } from "./SectionHeader";
-import { stagger, fadeUp, VIEWPORT } from "@/lib/motion";
-
-interface Stat {
-  value: string;
-  label: string;
-}
-
 interface AboutProps {
+  name: string;
   photo: string;
   fallbackPhoto: string;
-  bio: string[];
-  stats: Stat[];
+  title: string;
+  body: string;
+  skills: string;
 }
 
-export function About({ photo, fallbackPhoto, bio, stats }: AboutProps) {
+export function About({ name, photo, fallbackPhoto, title, body, skills }: AboutProps) {
   return (
-    <section id="about" className="border-t border-border bg-surface px-6 py-24">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeader
-          index="01"
-          eyebrow="About"
-          title="Reliability-minded engineer, growing into AI."
-        />
-
-        <motion.div
-          variants={stagger(0.12)}
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT}
-          className="grid gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-16"
-        >
-          {/* Portrait */}
-          <motion.div variants={fadeUp} className="relative mx-auto w-full max-w-xs md:max-w-none">
-            <div className="overflow-hidden rounded-2xl border border-border shadow-soft">
-              <img
-                src={photo}
-                onError={(e) => {
-                  e.currentTarget.src = fallbackPhoto;
-                }}
-                alt="Arif Eko Pramono"
-                className="aspect-[3/4] w-full object-cover object-top grayscale transition-all duration-500 hover:grayscale-0"
-              />
-            </div>
-            <div className="absolute -bottom-4 -right-4 -z-10 h-24 w-24 rounded-2xl border border-accent/40" />
-          </motion.div>
-
-          {/* Bio + stats */}
-          <motion.div variants={fadeUp}>
-            <div className="space-y-4 text-[15px] leading-relaxed text-muted md:text-base">
-              {bio.map((paragraph, i) => (
-                <p key={i} dangerouslySetInnerHTML={{ __html: paragraph }} />
-              ))}
-            </div>
-
-            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-border pt-8">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <div className="font-display text-2xl font-semibold text-accent md:text-3xl">
-                    <CountUp value={stat.value} />
-                  </div>
-                  <div className="mt-1 text-xs leading-snug text-faint">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <Button
-              className="mt-10"
-              onClick={() => document.getElementById("contact")?.scrollIntoView()}
-            >
-              Let's Talk
-            </Button>
-          </motion.div>
-        </motion.div>
+    <section
+      id="about"
+      className="wrap section-y flex flex-wrap items-center gap-x-[clamp(2.5rem,6vw,5.5rem)] gap-y-10"
+    >
+      <img
+        src={photo}
+        onError={(e) => {
+          if (!e.currentTarget.src.endsWith(fallbackPhoto)) e.currentTarget.src = fallbackPhoto;
+        }}
+        alt={`${name}, seated, in a white shirt`}
+        width={900}
+        height={1200}
+        loading="lazy"
+        className="aspect-[4/5] w-full min-w-0 max-w-[26rem] flex-[2_1_17.5rem] rounded-md object-cover"
+      />
+      <div className="flex min-w-0 flex-[3_1_26rem] flex-col gap-5 max-sm:basis-full">
+        <h2 className="heading">{title}</h2>
+        <p className="text-pretty text-lg leading-relaxed text-muted">{body}</p>
+        <p id="skills" className="text-pretty text-lg leading-relaxed text-muted">
+          {skills}
+        </p>
       </div>
     </section>
   );
