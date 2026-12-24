@@ -54,6 +54,7 @@ export const showcase = {
   },
 
   experience: {
+    current: "Technical Operations Contractor at Primax AI since November 2026.",
     title: "Nearly four years at GetGoing",
     summary:
       "React Specialist, September 2022 to July 2026. One of about four engineers, remote. The traveler app holds 4.8 stars on Google Play.",

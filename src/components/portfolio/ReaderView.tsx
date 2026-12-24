@@ -63,11 +63,13 @@ export function ReaderView({ onExit }: { onExit: () => void }) {
                   <span className="text-xs text-faint">{job.period}</span>
                 </div>
                 {job.location && <div className="text-sm text-faint">{job.location}</div>}
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
-                  {job.highlights.map((h, j) => (
-                    <li key={j}>{h}</li>
-                  ))}
-                </ul>
+                {job.highlights.length > 0 && (
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
+                    {job.highlights.map((h, j) => (
+                      <li key={j}>{h}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
