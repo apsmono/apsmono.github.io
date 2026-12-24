@@ -1,12 +1,16 @@
 import type { ReactNode } from "react";
-import type { FeaturedProject, Project, RunStep } from "@/types";
+import type { FeaturedProject, LogLine, Project } from "@/types";
 import { AgentRun } from "./AgentRun";
+import { ImagePreview } from "./ImagePreview";
 
 interface ProjectsProps {
   projects: Project[];
-  agent: { name: string; summary: string; facts: string[]; steps: RunStep[] };
+  agent: { name: string; summary: string; facts: string[]; firstRun: LogLine[]; repeatRun: LogLine[] };
   featured: FeaturedProject[];
 }
+
+/** Address as people read it: no scheme, no trailing slash. */
+const displayUrl = (href: string) => href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 function ProjectRow({
   project,
@@ -21,9 +25,10 @@ function ProjectRow({
   facts: string[];
   children: ReactNode;
 }) {
+  // The visible text is the address itself, so visitors can read and copy it.
   const links = [
-    { label: "Live demo", href: project?.liveUrl },
-    { label: "View source", href: project?.sourceUrl },
+    { label: "Live site", href: project?.liveUrl },
+    { label: "Source code", href: project?.sourceUrl },
   ].filter((link): link is { label: string; href: string } => Boolean(link.href));
 
   return (
@@ -44,20 +49,24 @@ function ProjectRow({
         {project && (
           <p className="font-mono text-[13px] leading-relaxed text-muted">{project.tags.join(", ")}</p>
         )}
-        <div className="flex flex-wrap gap-x-6">
+        <dl className="flex flex-col">
           {links.map(({ label, href }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${label}: ${name}`}
-              className="text-link text-accent"
-            >
-              {label}
-            </a>
+            <div key={label} className="flex flex-wrap items-center gap-x-3">
+              <dt className="w-28 shrink-0 text-[15px] text-muted">{label}</dt>
+              <dd className="min-w-0">
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${displayUrl(href)}, ${label.toLowerCase()} of ${name}`}
+                  className="text-link break-all text-accent"
+                >
+                  {displayUrl(href)}
+                </a>
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </article>
   );
@@ -74,21 +83,12 @@ export function Projects({ projects, agent, featured }: ProjectsProps) {
         <h2 className="heading">Selected work</h2>
 
         <ProjectRow project={find(agent.name)} name={agent.name} summary={agent.summary} facts={agent.facts}>
-          <AgentRun steps={agent.steps} />
+          <AgentRun first={agent.firstRun} repeat={agent.repeatRun} />
         </ProjectRow>
 
         {featured.map((item) => (
           <ProjectRow key={item.name} project={find(item.name)} {...item}>
-            <img
-              src={`${item.image}-1200.webp`}
-              srcSet={`${item.image}-640.webp 640w, ${item.image}-1200.webp 1200w`}
-              sizes="(min-width: 1024px) 640px, 92vw"
-              alt={item.imageAlt}
-              width={1200}
-              height={750}
-              loading="lazy"
-              className="aspect-[16/10] w-full rounded-md border border-border object-cover object-left-top"
-            />
+            <ImagePreview name={item.name} image={item.image} alt={item.imageAlt} />
           </ProjectRow>
         ))}
 

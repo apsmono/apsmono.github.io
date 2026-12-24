@@ -49,15 +49,17 @@ export interface FeaturedProject {
   name: string;
   summary: string;
   facts: string[];
-  /** Path without size or extension; expects `-640.webp` and `-1200.webp`. */
+  /** Path without size or extension; expects `-640`, `-1200` and `-2560` `.webp`. */
   image: string;
   imageAlt: string;
 }
 
-/** One stage of the simulated Intel Digest run. */
-export interface RunStep {
-  name: string;
-  note: string;
+/** One line of the simulated Intel Digest run log. */
+export interface LogLine {
+  source: string;
+  message: string;
+  /** The line that ends the run early. */
+  stop?: boolean;
 }
 
 export interface Skill {

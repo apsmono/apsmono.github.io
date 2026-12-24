@@ -24,12 +24,19 @@
   --color-success: #0fa968;
   --color-danger: #d6453d;
 
-  /* Always-dark band (Experience) and the tint behind the agent run. */
+  /* Always-dark band (Experience). */
   --color-band: #16150f;
   --color-band-text: #f5f4ef;
   --color-band-muted: #cfcbbd;
   --color-band-border: #45433a;
-  --color-tint: color-mix(in srgb, var(--color-accent) 10%, var(--color-bg));
+
+  /* Agent run log: dark in both themes, like a console. */
+  --color-log: #0f1420;
+  --color-log-text: #eef1f8;
+  --color-log-muted: #a3adc2;
+  --color-log-border: #2b3448;
+  --color-log-source: #8fb0ff;
+  --color-log-stop: #ffc861;
 
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -370,3 +377,8 @@ html[data-vt="wipe"]::view-transition-new(root) { z-index: 2; }
 .nav-link:hover::after,
 .nav-link.is-active::after { transform: scaleX(1); }
 
+/* ---- Agent run log ---- */
+@keyframes log-in { from { opacity: 0; } }
+.log-line { animation: log-in 0.2s ease-out; }
+@keyframes log-blink { 50% { opacity: 0; } }
+.log-cursor { animation: log-blink 1s step-end infinite; }
