@@ -54,10 +54,9 @@ export function ImagePreview({ name, image, alt }: ImagePreviewProps) {
         />
         <span
           aria-hidden
-          className="absolute bottom-3 right-3 flex items-center gap-2 rounded-md bg-band px-3 py-2 text-[15px] font-semibold text-band-text"
+          className="absolute bottom-3 right-3 rounded-md bg-band p-2.5 text-band-text"
         >
-          <Maximize2 size={16} />
-          View larger
+          <Maximize2 size={18} />
         </span>
       </button>
 
