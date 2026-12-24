@@ -44,6 +44,22 @@ export interface Project {
   status?: ProjectStatus;
 }
 
+/** A project shown on the home page with a real screenshot. */
+export interface FeaturedProject {
+  name: string;
+  summary: string;
+  facts: string[];
+  /** Path without size or extension; expects `-640.webp` and `-1200.webp`. */
+  image: string;
+  imageAlt: string;
+}
+
+/** One stage of the simulated Intel Digest run. */
+export interface RunStep {
+  name: string;
+  note: string;
+}
+
 export interface Skill {
   name: string;
   icon: string;

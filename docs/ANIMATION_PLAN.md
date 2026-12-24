@@ -1,5 +1,10 @@
 # Animation Plan — toward an "animated professional" portfolio
 
+> **Superseded, December 2026.** The "Proof first" redesign removed the intro splash, particle
+> canvas, pinned scroll story, counters, scroll reveals and project modal. What moves now: the
+> hero entrance, the theme wipe, nav underlines, and the simulated agent run. This file is kept
+> as history.
+
 This documents what's already shipped (Phase 0) and a staged plan for a richer,
 motion-led version to tackle as a dedicated future pass. The guiding rule: motion
 should feel *professional and intentional*, never decorative noise. Everything must

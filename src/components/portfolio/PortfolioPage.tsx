@@ -1,26 +1,31 @@
 import { useState, useCallback, useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
-import { IntroSplash } from "@/components/layout/IntroSplash";
 import { Footer } from "@/components/layout/Footer";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { Hero } from "./Hero";
 import { About } from "./About";
 import { Experience } from "./Experience";
 import { Projects } from "./Projects";
-import { Skills } from "./Skills";
 import { Contact } from "./Contact";
 import { ReaderView } from "./ReaderView";
 import { siteConfig } from "@/config/site";
+import { showcase } from "@/config/showcase";
 
 export function PortfolioPage() {
   const [reader, setReader] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
 
-  const downloadPdf = useCallback(() => {
+  // The reader replaces the page, so start it at the top.
+  const openReader = useCallback(() => {
     setReader(true);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+
+  const downloadPdf = useCallback(() => {
+    openReader();
     // Wait for the reader layout to mount, then open the print dialog.
     requestAnimationFrame(() => setTimeout(() => window.print(), 120));
-  }, []);
+  }, [openReader]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -39,51 +44,46 @@ export function PortfolioPage() {
 
   return (
     <div className="min-h-screen bg-bg text-text">
-      <IntroSplash />
       <Navbar
-        logo="aps"
-        logoAccent="mono"
         items={[
+          { label: "Work", href: "#projects" },
+          { label: "Experience", href: "#background" },
           { label: "About", href: "#about" },
-          { label: "Background", href: "#background" },
-          { label: "Projects", href: "#projects" },
-          { label: "Skills", href: "#skills" },
           { label: "Contact", href: "#contact" },
         ]}
-        onEnterReader={() => setReader(true)}
-        onDownloadPdf={downloadPdf}
-        onOpenCommand={() => setCommandOpen(true)}
       />
       <CommandPalette
         open={commandOpen}
         onClose={() => setCommandOpen(false)}
-        onEnterReader={() => setReader(true)}
+        onEnterReader={openReader}
         onDownloadPdf={downloadPdf}
       />
       <main>
         <Hero
           name={siteConfig.name}
-          roles={siteConfig.roles}
+          headline={showcase.headline}
+          intro={showcase.intro}
+          email={siteConfig.email}
           location={siteConfig.location}
           availability={siteConfig.availability}
           photo={siteConfig.heroPhoto}
           fallbackPhoto={siteConfig.avatar}
         />
+        <Projects projects={siteConfig.projects} agent={showcase.agent} featured={showcase.featured} />
+        <Experience {...showcase.experience} onReadCv={openReader} />
         <About
+          name={siteConfig.name}
           photo={siteConfig.aboutPhoto}
           fallbackPhoto={siteConfig.avatar}
-          bio={siteConfig.bio}
-          stats={siteConfig.stats}
+          {...showcase.about}
         />
-        <Experience
-          experience={siteConfig.experience}
-          education={siteConfig.education}
-        />
-        <Projects projects={siteConfig.projects} />
-        <Skills skills={siteConfig.skills} />
-        <Contact contacts={siteConfig.contacts} />
+        <Contact email={siteConfig.email} contacts={siteConfig.contacts} />
       </main>
-      <Footer />
+      <Footer
+        onEnterReader={openReader}
+        onDownloadPdf={downloadPdf}
+        onOpenCommand={() => setCommandOpen(true)}
+      />
     </div>
   );
 }
