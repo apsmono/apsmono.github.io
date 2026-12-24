@@ -41,6 +41,13 @@ export const siteConfig = {
   ],
   experience: [
     {
+      role: "Technical Operations Contractor",
+      company: "Primax AI",
+      period: "Nov 2026 – Present",
+      location: "Remote",
+      highlights: [],
+    },
+    {
       role: "React Specialist",
       company: "GetGoing (PT Gue Eksplorasi Terus)",
       period: "Sept 2022 – July 2026",

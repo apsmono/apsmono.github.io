@@ -68,7 +68,7 @@ export function CommandPalette({
         id: "nav-background",
         category: "Navigation",
         label: "Experience & Background",
-        description: "GetGoing work history",
+        description: "Primax AI and GetGoing work history",
         icon: Layers,
         onSelect: () => navigateTo("#background"),
       },

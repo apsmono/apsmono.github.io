@@ -1,17 +1,21 @@
 interface ExperienceProps {
+  current: string;
   title: string;
   summary: string;
   wins: { area: string; detail: string }[];
   onReadCv: () => void;
 }
 
-export function Experience({ title, summary, wins, onReadCv }: ExperienceProps) {
+export function Experience({ current, title, summary, wins, onReadCv }: ExperienceProps) {
   return (
     <section id="background" className="bg-band text-band-text">
       <div className="wrap section-y flex flex-wrap gap-x-[clamp(2.5rem,6vw,5.5rem)] gap-y-10">
         <div className="flex min-w-0 flex-[2_1_20rem] flex-col items-start gap-5 max-sm:basis-full">
           <h2 className="heading">{title}</h2>
           <p className="text-lg leading-relaxed text-band-muted">{summary}</p>
+          <p className="text-lg leading-relaxed text-band-muted">
+            <strong className="text-band-text">Now:</strong> {current}
+          </p>
           <button type="button" onClick={onReadCv} className="text-link">
             Read the full CV
           </button>
