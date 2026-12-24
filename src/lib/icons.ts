@@ -30,6 +30,7 @@ import {
   // Contact Icons
   Mail,
   Github,
+  Linkedin,
   Instagram,
   AtSign,
   Facebook,
@@ -71,6 +72,7 @@ const iconRegistry: Record<string, IconComponent> = {
   // Contacts
   Mail,
   Github,
+  Linkedin,
   Instagram,
   AtSign,
   Facebook,

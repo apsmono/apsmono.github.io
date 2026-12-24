@@ -46,7 +46,7 @@ export const siteConfig = {
       period: "Sept 2022 – July 2026",
       location: "Remote",
       highlights: [
-        "One of ~4 engineers on a lean product team — own features end to end across the traveler app, the guide app, the marketing site, and the internal Travel Manager dashboard, spanning iOS, Android, and web.",
+        "One of ~4 engineers on a lean product team — owned features end to end across the traveler app, the guide app, the marketing site, and the internal Travel Manager dashboard, spanning iOS, Android, and web.",
         "Core feature contributor to the GetGoing traveler app (React Native + Expo + TypeScript, 4.8★ on Google Play) — trip planner, local-guide and package booking, in-app chat, maps, Xendit payments, and a camera scan-itinerary flow.",
         "Hardened the dashboard's most fragile flows: built a pre-publish validator and error modal, migrated live itinerary data shapes (array→object) with server-side backfill, and recovered lost data via lazy migrations — eliminating silent data loss in the publish pipeline.",
         "Contributed to the Firebase Cloud Functions v2 backend (Node 22): wrote production functions for trip-planner feedback, Xendit payments, and AI generation (Gemini / Imagen / Vertex AI), and helped split a Next.js monorepo into a deploy-isolated functions repo across 10 domain codebases.",
@@ -56,15 +56,6 @@ export const siteConfig = {
   ],
   projects: [
     {
-      name: "Sort Visualizer",
-      description:
-        "Interactive sorting algorithm visualizer with invertible step-by-step playback (forward/reverse), Big-O complexity cards, live operation counters, and full keyboard navigation.",
-      tags: ["React", "TypeScript", "Tailwind CSS", "Vite", "Algorithms"],
-      sourceUrl: "https://github.com/apsmono/sort-visualizer",
-      icon: "BarChart3",
-      status: "shipped",
-    },
-    {
       name: "Intel Digest",
       description:
         "Autonomous CrewAI research agent that emails a weekly competitor brief. Per-run token and tool-call budgets that abort gracefully, cheap-vs-premium model routing, idempotent weekly runs via a Firestore transaction lock, and under $0.40 per digest in live runs. Working build, not yet launched.",
@@ -72,6 +63,24 @@ export const siteConfig = {
       sourceUrl: "https://github.com/apsmono/mas-agentic",
       icon: "Bot",
       status: "active",
+    },
+    {
+      name: "Tower Planner",
+      description:
+        "Strategy and progression dashboard for The Tower game. Smart clipboard parsing, research scoring, and cell budget forecasting, with multi-device sync on a Supabase Postgres backend — versioned migrations, row-level security, PL/pgSQL triggers, and a SQL schema test suite.",
+      tags: ["React", "TypeScript", "PostgreSQL", "Supabase", "Zustand", "Vitest"],
+      sourceUrl: "https://github.com/apsmono/tower-planner",
+      icon: "Layers",
+      status: "active",
+    },
+    {
+      name: "Sort Visualizer",
+      description:
+        "Interactive sorting algorithm visualizer with invertible step-by-step playback (forward/reverse), Big-O complexity cards, live operation counters, and full keyboard navigation.",
+      tags: ["React", "TypeScript", "Tailwind CSS", "Vite", "Algorithms"],
+      sourceUrl: "https://github.com/apsmono/sort-visualizer",
+      icon: "BarChart3",
+      status: "shipped",
     },
     {
       name: "Interactive Course Platform",
@@ -89,15 +98,6 @@ export const siteConfig = {
       tags: ["Python", "FastAPI", "Docker"],
       sourceUrl: "https://github.com/apsmono/solo-leveling",
       icon: "Brain",
-      status: "active",
-    },
-    {
-      name: "Tower Planner",
-      description:
-        "Strategy and progression dashboard for The Tower game. Smart clipboard parsing, research scoring, and cell budget forecasting, with multi-device sync on a Supabase Postgres backend — versioned migrations, row-level security, PL/pgSQL triggers, and a SQL schema test suite.",
-      tags: ["React", "TypeScript", "PostgreSQL", "Supabase", "Zustand", "Vitest"],
-      sourceUrl: "https://github.com/apsmono/tower-planner",
-      icon: "Layers",
       status: "active",
     },
     {
@@ -167,6 +167,7 @@ export const siteConfig = {
   contacts: [
     { label: "Email", value: "arifekop@ymail.com", href: "mailto:arifekop@ymail.com", icon: "Mail" },
     { label: "GitHub", value: "@apsmono", href: "https://github.com/apsmono", icon: "Github" },
+    { label: "LinkedIn", value: "in/apsmono", href: "https://www.linkedin.com/in/apsmono", icon: "Linkedin" },
     { label: "Instagram", value: "@apsmono", href: "https://instagram.com/apsmono", icon: "Instagram" },
     { label: "Threads", value: "@apsmono", href: "https://threads.net/@apsmono", icon: "AtSign" },
     { label: "Facebook", value: "apsmono", href: "https://facebook.com/apsmono", icon: "Facebook" },
